@@ -116,6 +116,10 @@ div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, .stNumberInpu
 .stButton > button:hover {{border-color: {ORANGE}; color: {ORANGE};}}
 button[data-baseweb="tab"] p {{font-size: 0.92rem; font-weight: 500;}}
 .footer {{text-align: center; color: {GREY}; font-size: 0.78rem; margin-top: 2rem;}}
+.stButton > button[kind="primary"], .stButton > button[data-testid="stBaseButton-primary"] {{
+    background: rgba(255,107,26,0.14) !important; border: 1px solid {ORANGE} !important;
+    color: {ORANGE} !important; font-weight: 600; box-shadow: 0 0 18px rgba(255,107,26,0.25);
+}}
 .author {{
     display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
     margin-top: 1.4rem; padding: 1rem 1.3rem; border: 1px solid {BORDER}; border-radius: 16px;
@@ -164,10 +168,10 @@ EXAMPLES = {
         **dict(zip(PAY_AMT_COLS, [11500, 13000, 9000, 10000, 8500, 9000])),
     },
     "Borderline": {
-        "LIMIT_BAL": 120000, "SEX": 2, "EDUCATION": 2, "MARRIAGE": 2, "AGE": 31,
-        **dict(zip(PAY_STATUS_COLS, [0, 0, 0, 0, 0, 0])),
-        **dict(zip(BILL_COLS, [85000, 82000, 79000, 76000, 72000, 70000])),
-        **dict(zip(PAY_AMT_COLS, [3000, 3000, 2800, 3000, 2600, 2500])),
+        "LIMIT_BAL": 100000, "SEX": 2, "EDUCATION": 2, "MARRIAGE": 2, "AGE": 31,
+        **dict(zip(PAY_STATUS_COLS, [1, 0, 0, 0, 0, 0])),
+        **dict(zip(BILL_COLS, [94000, 91000, 88000, 85000, 82000, 80000])),
+        **dict(zip(PAY_AMT_COLS, [3200, 3300, 3100, 3200, 3000, 3000])),
     },
     "High risk": {
         "LIMIT_BAL": 50000, "SEX": 1, "EDUCATION": 2, "MARRIAGE": 2, "AGE": 27,
@@ -316,8 +320,17 @@ st.markdown(
 
 with st.sidebar:
     st.markdown("<div class='section-label'>Load an example</div>", unsafe_allow_html=True)
+    active = next((name for name, ex in EXAMPLES.items()
+                   if all(st.session_state.get(k) == v for k, v in ex.items())), None)
     for name, values in EXAMPLES.items():
-        st.button(f"{name} borrower", on_click=load_values, args=(values,), width="stretch")
+        is_active = name == active
+        st.button(f"{'● ' if is_active else ''}{name} borrower", on_click=load_values, args=(values,),
+                  width="stretch", type="primary" if is_active else "secondary", key=f"ex_{name}")
+    st.markdown(
+        f"<p class='small' style='margin-top:0.3rem'>Showing: <b style='color:{TEXT}'>"
+        f"{(active + ' example') if active else 'Custom borrower (edited)'}</b></p>",
+        unsafe_allow_html=True,
+    )
 
     st.markdown("<br><div class='section-label'>Officer capacity</div>", unsafe_allow_html=True)
     st.slider(
