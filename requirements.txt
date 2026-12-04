@@ -1,6 +1,7 @@
 streamlit
 scikit-learn==1.6.1
 xgboost==3.4.1
+plotly
 pandas
 numpy>=2.0
 joblib
