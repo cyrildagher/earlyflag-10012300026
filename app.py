@@ -116,6 +116,16 @@ div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, .stNumberInpu
 .stButton > button:hover {{border-color: {ORANGE}; color: {ORANGE};}}
 button[data-baseweb="tab"] p {{font-size: 0.92rem; font-weight: 500;}}
 .footer {{text-align: center; color: {GREY}; font-size: 0.78rem; margin-top: 2rem;}}
+.author {{
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    margin-top: 1.4rem; padding: 1rem 1.3rem; border: 1px solid {BORDER}; border-radius: 16px;
+    background: linear-gradient(90deg, rgba(255,107,26,0.08), rgba(255,255,255,0.01));
+}}
+.author-name {{color: {TEXT}; font-weight: 600; font-size: 0.98rem;}}
+.author-meta {{color: {MUTED}; font-size: 0.8rem; margin-top: 0.15rem;}}
+.author-info {{flex: 1 1 480px;}}
+.author-links {{display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; flex: 0 0 auto; white-space: nowrap;}}
+.author-links a {{color: {ORANGE}; font-size: 0.85rem; font-weight: 500; text-decoration: none;}}
 </style>
 """,
     unsafe_allow_html=True,
@@ -450,3 +460,22 @@ reach every flagged borrower.
 - Error rates differ by sex: female defaulters were missed more often (17% vs 11% on validation). This needs monitoring and mitigation before deployment.
 """
         )
+
+# ---------------------------------------------------------------- author
+st.markdown(
+    f"""
+<div class="author">
+  <div class="author-info">
+    <div class="author-name">Built by Cyril Dagher</div>
+    <div class="author-meta">Index number 10012300026 · Academic City University</div>
+    <div class="author-meta">CS4232 Machine Learning · End of First Semester Examination 2026/2027 ·
+      Track A: Credit Risk · Lecturer: Dr. Peter Tettey Yamak</div>
+  </div>
+  <div class="author-links">
+    <a href="https://github.com/cyrildagher/earlyflag-10012300026" target="_blank">GitHub repository ↗</a>
+    <span class="author-meta">Data: UCI Default of Credit Card Clients (Yeh &amp; Lien, 2009)</span>
+  </div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
