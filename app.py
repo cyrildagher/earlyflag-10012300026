@@ -39,31 +39,83 @@ def load_model():
 model, TUNED_THRESHOLD, FEATURES = load_model()
 
 # ---------------------------------------------------------------- colours and style
-NAVY, TEAL, RED, AMBER, GREEN, GREY = "#0B1F3A", "#0E9F8E", "#D64545", "#E8A33D", "#2E9E5B", "#8A94A6"
+BG, CARD, BORDER = "#09090B", "#121215", "#26262B"
+TEXT, MUTED, GREY = "#F2F2F3", "#9A9AA3", "#6B6B74"
+ORANGE, ORANGE_SOFT, GREEN, AMBER, RED = "#FF6B1A", "#FF9A5C", "#3FB984", "#F5B544", "#FF4D4D"
+NAVY = TEXT
 
 st.markdown(
     f"""
 <style>
-.block-container {{padding-top: 1.6rem; max-width: 1250px;}}
-.hero {{
-    background: linear-gradient(120deg, {NAVY} 0%, #16406B 60%, {TEAL} 130%);
-    color: white; padding: 1.6rem 2rem; border-radius: 16px; margin-bottom: 1.2rem;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+html, body, [class*="css"], .stMarkdown, p, label, input, button, div {{font-family: 'Inter', sans-serif;}}
+.stApp {{
+    background:
+      radial-gradient(900px 420px at 50% -120px, rgba(255,107,26,0.28), transparent 70%),
+      {BG};
 }}
-.hero h1 {{color: white; margin: 0; font-size: 2.3rem; letter-spacing: -0.5px;}}
-.hero p {{color: #D6E4F0; margin: 0.3rem 0 0 0; font-size: 1.05rem;}}
-.card {{
-    background: white; border: 1px solid #E4E8EF; border-radius: 14px;
-    padding: 1.1rem 1.3rem; box-shadow: 0 1px 3px rgba(11,31,58,0.06);
+.block-container {{padding-top: 2.2rem; max-width: 1240px;}}
+header[data-testid="stHeader"] {{background: transparent;}}
+section[data-testid="stSidebar"] {{background: #0D0D10; border-right: 1px solid {BORDER};}}
+
+.hero {{text-align: center; padding: 1.2rem 0 1.6rem 0;}}
+.pill {{
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.8rem;
+    border: 1px solid {BORDER}; border-radius: 999px; background: rgba(255,255,255,0.03);
+    color: {MUTED}; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2px;
 }}
-.verdict {{border-radius: 14px; padding: 1rem 1.3rem; color: white; margin-bottom: 0.8rem;}}
-.verdict h3 {{color: white; margin: 0 0 0.2rem 0; font-size: 1.35rem;}}
-.verdict p {{margin: 0; font-size: 0.95rem; opacity: 0.95;}}
+.pill .dot {{width: 7px; height: 7px; border-radius: 50%; background: {ORANGE}; box-shadow: 0 0 10px {ORANGE};}}
+
+.hero .title {{
+    color: {TEXT}; font-size: 3.1rem; font-weight: 700; letter-spacing: -1.5px; line-height: 1.05;
+    margin: 0.9rem 0 0.5rem 0;
+}}
+.hero .title span {{
+    background: linear-gradient(90deg, {ORANGE} 0%, {ORANGE_SOFT} 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}}
+.hero p {{color: {MUTED}; font-size: 1.02rem; max-width: 620px; margin: 0 auto;}}
+
+.stats {{display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin: 0.4rem 0 1.6rem 0;}}
+.stat {{
+    background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+    border: 1px solid {BORDER}; border-radius: 14px; padding: 0.85rem 1rem;
+}}
+.stat .v {{color: {TEXT}; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.5px;}}
+.stat .l {{color: {MUTED}; font-size: 0.78rem;}}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.008));
+    border: 1px solid {BORDER} !important; border-radius: 18px !important;
+}}
+.section-label {{color: {TEXT}; font-size: 1.05rem; font-weight: 600; margin: 0.1rem 0 0.15rem 0;}}
+.section-sub {{color: {MUTED}; font-size: 0.82rem; margin-bottom: 0.6rem;}}
+.small {{color: {MUTED}; font-size: 0.82rem;}}
+
+.verdict {{
+    border-radius: 16px; padding: 1rem 1.2rem; margin-bottom: 0.4rem;
+    border: 1px solid; background: rgba(255,255,255,0.02);
+}}
+.verdict .k {{font-size: 0.75rem; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600;}}
+.verdict h3 {{color: {TEXT}; margin: 0.15rem 0 0.25rem 0; font-size: 1.4rem; font-weight: 700; padding: 0;}}
+.verdict p {{color: {MUTED}; margin: 0; font-size: 0.9rem;}}
+
 .chip {{
-    display: inline-block; padding: 0.25rem 0.6rem; margin: 0.15rem; border-radius: 999px;
-    font-size: 0.8rem; font-weight: 600; color: white;
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.7rem; margin: 0.18rem;
+    border-radius: 999px; font-size: 0.78rem; font-weight: 500; color: {TEXT};
+    border: 1px solid {BORDER}; background: rgba(255,255,255,0.03);
 }}
-.small {{color: {GREY}; font-size: 0.85rem;}}
-div[data-testid="stMetricValue"] {{font-size: 1.6rem;}}
+.chip .dot {{width: 7px; height: 7px; border-radius: 50%;}}
+
+div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, .stNumberInput input {{
+    background: #17171B !important; border-color: {BORDER} !important;
+}}
+.stButton > button {{
+    background: rgba(255,255,255,0.03); border: 1px solid {BORDER}; color: {TEXT}; border-radius: 10px;
+}}
+.stButton > button:hover {{border-color: {ORANGE}; color: {ORANGE};}}
+button[data-baseweb="tab"] p {{font-size: 0.92rem; font-weight: 500;}}
+.footer {{text-align: center; color: {GREY}; font-size: 0.78rem; margin-top: 2rem;}}
 </style>
 """,
     unsafe_allow_html=True,
@@ -78,7 +130,7 @@ PAY_OPTIONS = {
     1: "1 month late", 2: "2 months late", 3: "3 months late", 4: "4 months late",
     5: "5 months late", 6: "6 months late", 7: "7 months late", 8: "8+ months late",
 }
-MONTHS = ["Latest", "2 mo. ago", "3 mo. ago", "4 mo. ago", "5 mo. ago", "6 mo. ago"]
+MONTHS = ["Latest", "2 mo ago", "3 mo ago", "4 mo ago", "5 mo ago", "6 mo ago"]
 LONG_MONTHS = ["latest month", "2 months ago", "3 months ago", "4 months ago", "5 months ago", "6 months ago"]
 SHORT_MONTHS = ["M-1", "M-2", "M-3", "M-4", "M-5", "M-6"]
 PAY_STATUS_COLS = ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
@@ -153,48 +205,53 @@ def risk_band(p, t):
     if p < 0.35:
         return "Moderate risk", AMBER
     if p < 0.6:
-        return "High risk", RED
-    return "Very high risk", "#A61E1E"
+        return "High risk", ORANGE
+    return "Very high risk", RED
+
+
+def dark_layout(fig, height, **kw):
+    fig.update_layout(
+        height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", color=MUTED, size=12), **kw,
+    )
+    return fig
 
 
 def gauge(p, t):
+    bar_colour = ORANGE if p >= t else GREEN
     fig = go.Figure(go.Indicator(
         mode="gauge+number",
         value=p * 100,
-        number={"suffix": "%", "font": {"size": 44, "color": NAVY}, "valueformat": ".1f"},
+        number={"suffix": "%", "font": {"size": 46, "color": TEXT}, "valueformat": ".1f"},
         gauge={
-            "axis": {"range": [0, 100], "ticksuffix": "%", "tickcolor": GREY},
-            "bar": {"color": NAVY, "thickness": 0.28},
-            "bgcolor": "white",
+            "axis": {"range": [0, 100], "ticksuffix": "%", "tickcolor": GREY, "tickfont": {"color": GREY}},
+            "bar": {"color": bar_colour, "thickness": 0.3},
+            "bgcolor": "#18181C",
             "borderwidth": 0,
             "steps": [
-                {"range": [0, t * 100], "color": "#D8F0E2"},
-                {"range": [t * 100, 35], "color": "#FBEBD0"},
-                {"range": [35, 60], "color": "#F6D2D2"},
-                {"range": [60, 100], "color": "#EDB5B5"},
+                {"range": [0, t * 100], "color": "rgba(63,185,132,0.18)"},
+                {"range": [t * 100, 100], "color": "#1C1C21"},
             ],
-            "threshold": {"line": {"color": RED, "width": 4}, "thickness": 0.9, "value": t * 100},
+            "threshold": {"line": {"color": TEXT, "width": 3}, "thickness": 0.95, "value": t * 100},
         },
     ))
-    fig.update_layout(height=250, margin=dict(l=25, r=25, t=20, b=0), paper_bgcolor="rgba(0,0,0,0)")
-    return fig
+    return dark_layout(fig, 240, margin=dict(l=30, r=30, t=15, b=0))
 
 
 def driver_chart(contrib):
-    top = contrib.reindex(contrib.abs().sort_values(ascending=False).index).head(8)[::-1]
-    colours = [RED if v > 0 else GREEN for v in top.values]
+    top = contrib.reindex(contrib.abs().sort_values(ascending=False).index).head(7)[::-1]
+    colours = [ORANGE if v > 0 else GREEN for v in top.values]
     fig = go.Figure(go.Bar(
         x=top.values, y=[FRIENDLY.get(i, i) for i in top.index], orientation="h",
-        marker_color=colours,
+        marker=dict(color=colours, line=dict(width=0)),
         hovertemplate="%{y}<br>Effect on risk (log-odds): %{x:+.3f}<extra></extra>",
     ))
     fig.add_vline(x=0, line_color=GREY, line_width=1)
-    fig.update_layout(
-        height=330, margin=dict(l=10, r=10, t=10, b=30), paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)", xaxis_title="Pushes risk down  ←   →  Pushes risk up",
-        xaxis=dict(gridcolor="#EEF1F5", zeroline=False), font=dict(size=12),
+    return dark_layout(
+        fig, 300, margin=dict(l=10, r=10, t=5, b=35), bargap=0.35,
+        xaxis=dict(title="← lowers risk     raises risk →", gridcolor="#1E1E23", zeroline=False),
+        yaxis=dict(gridcolor="rgba(0,0,0,0)", tickfont=dict(color=TEXT)),
     )
-    return fig
 
 
 def history_chart(values):
@@ -202,44 +259,57 @@ def history_chart(values):
     bills = [values[c] for c in BILL_COLS][::-1]
     paid = [values[c] for c in PAY_AMT_COLS][::-1]
     fig = go.Figure()
-    fig.add_bar(x=months, y=bills, name="Bill", marker_color="#C9D6E8")
-    fig.add_bar(x=months, y=paid, name="Paid", marker_color=TEAL)
+    fig.add_bar(x=months, y=bills, name="Bill", marker_color="#34343B")
+    fig.add_bar(x=months, y=paid, name="Paid", marker_color=ORANGE)
     fig.add_scatter(x=months, y=[values["LIMIT_BAL"]] * 6, name="Credit limit", mode="lines",
-                    line=dict(color=NAVY, dash="dash", width=2))
-    fig.update_layout(
-        barmode="group", height=300, margin=dict(l=10, r=10, t=10, b=10),
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        legend=dict(orientation="h", y=1.12, x=0), yaxis=dict(gridcolor="#EEF1F5"),
+                    line=dict(color=TEXT, dash="dot", width=1.5))
+    return dark_layout(
+        fig, 290, barmode="group", bargap=0.35, margin=dict(l=10, r=10, t=10, b=10),
+        legend=dict(orientation="h", y=1.14, x=0, font=dict(color=TEXT)),
+        yaxis=dict(gridcolor="#1E1E23"), xaxis=dict(tickfont=dict(color=TEXT)),
     )
-    return fig
 
 
 def status_chips(values):
     chips = []
     for c, m in zip(PAY_STATUS_COLS[::-1], SHORT_MONTHS[::-1]):
         v = values[c]
-        colour = GREEN if v <= -1 else (TEAL if v == 0 else (AMBER if v == 1 else RED))
-        chips.append(f"<span class='chip' style='background:{colour}'>{m}: {PAY_OPTIONS[v]}</span>")
+        colour = GREEN if v <= -1 else (MUTED if v == 0 else (AMBER if v == 1 else RED))
+        chips.append(f"<span class='chip'><span class='dot' style='background:{colour}'></span>"
+                     f"{m} · {PAY_OPTIONS[v]}</span>")
     return "".join(chips)
+
+
+def section(title, sub=None):
+    st.markdown(f"<div class='section-label'>{title}</div>"
+                + (f"<div class='section-sub'>{sub}</div>" if sub else ""), unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- header
 st.markdown(
     """
 <div class="hero">
-  <h1>🚩 EarlyFlag</h1>
-  <p>Spot borrowers at risk of default before they miss a payment, so loan officers can step in early.</p>
+  <span class="pill"><span class="dot"></span>Credit risk early warning · CS4232 Track A</span>
+  <div class="title">Catch defaults <span>before</span><br>they happen.</div>
+  <p>EarlyFlag scores each borrower's risk of missing next month's repayment,
+     so loan officers know who to call first.</p>
+</div>
+<div class="stats">
+  <div class="stat"><div class="v">84%</div><div class="l">of defaulters caught on unseen test data</div></div>
+  <div class="stat"><div class="v">0.631</div><div class="l">F2-score on the test set</div></div>
+  <div class="stat"><div class="v">0.772</div><div class="l">ROC-AUC</div></div>
+  <div class="stat"><div class="v">2.1×</div><div class="l">F2 vs the logistic regression baseline</div></div>
 </div>
 """,
     unsafe_allow_html=True,
 )
 
 with st.sidebar:
-    st.markdown("### Load an example")
+    st.markdown("<div class='section-label'>Load an example</div>", unsafe_allow_html=True)
     for name, values in EXAMPLES.items():
         st.button(f"{name} borrower", on_click=load_values, args=(values,), width="stretch")
 
-    st.markdown("### Officer capacity")
+    st.markdown("<br><div class='section-label'>Officer capacity</div>", unsafe_allow_html=True)
     st.slider(
         "Decision threshold", min_value=0.05, max_value=0.80, step=0.01, key="threshold",
         help="Borrowers whose probability of default is at or above this value are flagged.",
@@ -247,9 +317,9 @@ with st.sidebar:
     st.button("Reset to tuned threshold", on_click=lambda: st.session_state.update(threshold=TUNED_THRESHOLD),
               width="stretch")
     st.markdown(
-        f"<p class='small'>The tuned threshold is <b>{TUNED_THRESHOLD:.2f}</b>, which maximised F2 on "
-        "validation data (recall 86%, precision 32%). Raising it flags fewer borrowers: fewer wasted calls, "
-        "but more defaulters missed.</p>",
+        f"<p class='small'>The tuned threshold is <b style='color:{TEXT}'>{TUNED_THRESHOLD:.2f}</b>, which "
+        "maximised F2 on validation data (recall 86%, precision 32%). Raising it flags fewer borrowers: "
+        "fewer wasted calls, but more defaulters missed.</p>",
         unsafe_allow_html=True,
     )
 
@@ -258,30 +328,33 @@ tab_assess, tab_about = st.tabs(["Assess a borrower", "About the model"])
 
 # ---------------------------------------------------------------- assess tab
 with tab_assess:
-    left, right = st.columns([1.05, 1], gap="large")
+    left, right = st.columns([1.05, 1], gap="medium")
 
     with left:
-        st.markdown("#### Borrower profile")
-        a, b = st.columns(2)
-        a.number_input("Credit limit", min_value=0, step=10000, key="LIMIT_BAL")
-        b.number_input("Age", min_value=18, max_value=100, step=1, key="AGE")
-        a, b, c = st.columns(3)
-        a.selectbox("Sex", list(SEX_OPTIONS), format_func=SEX_OPTIONS.get, key="SEX")
-        b.selectbox("Education", list(EDU_OPTIONS), format_func=EDU_OPTIONS.get, key="EDUCATION")
-        c.selectbox("Marital status", list(MAR_OPTIONS), format_func=MAR_OPTIONS.get, key="MARRIAGE")
+        with st.container(border=True):
+            section("Borrower profile", "Who the borrower is and how much credit they have.")
+            a, b = st.columns(2)
+            a.number_input("Credit limit", min_value=0, step=10000, key="LIMIT_BAL")
+            b.number_input("Age", min_value=18, max_value=100, step=1, key="AGE")
+            a, b, c = st.columns(3)
+            a.selectbox("Sex", list(SEX_OPTIONS), format_func=SEX_OPTIONS.get, key="SEX")
+            b.selectbox("Education", list(EDU_OPTIONS), format_func=EDU_OPTIONS.get, key="EDUCATION")
+            c.selectbox("Marital status", list(MAR_OPTIONS), format_func=MAR_OPTIONS.get, key="MARRIAGE")
 
-        st.markdown("#### Last six months")
-        h = st.columns([1.0, 2.0, 1.4, 1.4])
-        for col, text in zip(h, ["Month", "Repayment status", "Bill", "Paid"]):
-            col.markdown(f"<span class='small'><b>{text}</b></span>", unsafe_allow_html=True)
-        for month, pay_col, bill_col, amt_col in zip(MONTHS, PAY_STATUS_COLS, BILL_COLS, PAY_AMT_COLS):
-            row = st.columns([1.0, 2.0, 1.4, 1.4])
-            row[0].markdown(f"<div style='padding-top:0.45rem'>{month}</div>", unsafe_allow_html=True)
-            row[1].selectbox(month, list(PAY_OPTIONS), format_func=PAY_OPTIONS.get, key=pay_col,
-                             label_visibility="collapsed")
-            row[2].number_input(f"Bill {month}", step=1000, key=bill_col, label_visibility="collapsed")
-            row[3].number_input(f"Paid {month}", min_value=0, step=1000, key=amt_col,
-                                label_visibility="collapsed")
+        with st.container(border=True):
+            section("Last six months", "Repayment status, statement and amount paid for each month.")
+            h = st.columns([1.15, 2.0, 1.35, 1.35])
+            for col, text in zip(h, ["Month", "Status", "Bill", "Paid"]):
+                col.markdown(f"<span class='small'>{text}</span>", unsafe_allow_html=True)
+            for month, pay_col, bill_col, amt_col in zip(MONTHS, PAY_STATUS_COLS, BILL_COLS, PAY_AMT_COLS):
+                row = st.columns([1.15, 2.0, 1.35, 1.35])
+                row[0].markdown(f"<div style='padding-top:0.45rem;color:{TEXT};white-space:nowrap'>{month}</div>",
+                                unsafe_allow_html=True)
+                row[1].selectbox(month, list(PAY_OPTIONS), format_func=PAY_OPTIONS.get, key=pay_col,
+                                 label_visibility="collapsed")
+                row[2].number_input(f"Bill {month}", step=1000, key=bill_col, label_visibility="collapsed")
+                row[3].number_input(f"Paid {month}", min_value=0, step=1000, key=amt_col,
+                                    label_visibility="collapsed")
 
     values = {col: st.session_state[col] for col in FEATURES}
     borrower = pd.DataFrame([values])[FEATURES]
@@ -290,80 +363,90 @@ with tab_assess:
     band, band_colour = risk_band(p, threshold)
 
     with right:
-        st.markdown("#### Prediction")
-        verdict_colour = RED if flagged else GREEN
-        verdict_title = "Predicted class: DEFAULT (1)" if flagged else "Predicted class: NO DEFAULT (0)"
-        verdict_text = (
-            f"Risk is at or above the {threshold:.0%} threshold. Recommend an early call to review the repayment plan."
-            if flagged else
-            f"Risk is below the {threshold:.0%} threshold. No action needed this month."
-        )
-        st.markdown(
-            f"<div class='verdict' style='background:{verdict_colour}'><h3>{verdict_title}</h3>"
-            f"<p>{verdict_text}</p></div>",
-            unsafe_allow_html=True,
-        )
-        st.plotly_chart(gauge(p, threshold), width="stretch", config={"displayModeBar": False})
-        st.markdown(
-            f"<div style='display:flex;gap:0.6rem;justify-content:center;margin-top:-0.5rem'>"
-            f"<span class='chip' style='background:{band_colour};font-size:0.95rem;padding:0.4rem 0.9rem'>{band}</span>"
-            f"<span class='chip' style='background:{NAVY};font-size:0.95rem;padding:0.4rem 0.9rem'>"
-            f"Threshold {threshold:.2f}</span></div>",
-            unsafe_allow_html=True,
-        )
+        with st.container(border=True):
+            section("Prediction", "Updates live as you edit the borrower.")
+            accent = ORANGE if flagged else GREEN
+            kicker = "Flag for early contact" if flagged else "No action needed"
+            title = "Predicted class: DEFAULT (1)" if flagged else "Predicted class: NO DEFAULT (0)"
+            body = (f"Risk is at or above the {threshold:.0%} threshold. Call to review the repayment plan."
+                    if flagged else f"Risk is below the {threshold:.0%} threshold.")
+            st.markdown(
+                f"<div class='verdict' style='border-color:{accent}55;box-shadow:0 0 40px {accent}22 inset'>"
+                f"<div class='k' style='color:{accent}'>{kicker}</div><h3>{title}</h3><p>{body}</p></div>",
+                unsafe_allow_html=True,
+            )
+            st.plotly_chart(gauge(p, threshold), width="stretch", config={"displayModeBar": False})
+            st.markdown(
+                f"<div style='text-align:center;margin-top:-0.6rem'>"
+                f"<span class='chip'><span class='dot' style='background:{band_colour}'></span>{band}</span>"
+                f"<span class='chip'><span class='dot' style='background:{TEXT}'></span>"
+                f"Threshold {threshold:.2f}</span></div>",
+                unsafe_allow_html=True,
+            )
 
-        st.markdown("#### Why this prediction?")
-        st.plotly_chart(driver_chart(contributions(borrower)), width="stretch",
-                        config={"displayModeBar": False})
-        st.markdown(
-            "<p class='small'>Each bar is how much that field moved <i>this</i> borrower's risk, from XGBoost's "
-            "own contribution scores. Red bars raise the risk and green bars lower it.</p>",
-            unsafe_allow_html=True,
-        )
+        with st.container(border=True):
+            section("Why this prediction?",
+                    "How much each field moved this borrower's risk, from XGBoost's own contribution scores.")
+            st.plotly_chart(driver_chart(contributions(borrower)), width="stretch",
+                            config={"displayModeBar": False})
 
-    st.divider()
-    st.markdown("#### Payment history")
-    st.markdown(status_chips(values), unsafe_allow_html=True)
-    st.plotly_chart(history_chart(values), width="stretch", config={"displayModeBar": False})
-    st.caption(
-        "A flag is a reason to check in with the borrower, not a verdict. At the tuned threshold roughly "
-        "two in three flagged borrowers will in fact pay."
+    with st.container(border=True):
+        section("Payment history", "Oldest month on the left. Bills against payments, with the credit limit.")
+        st.markdown(status_chips(values), unsafe_allow_html=True)
+        st.plotly_chart(history_chart(values), width="stretch", config={"displayModeBar": False})
+
+    st.markdown(
+        "<div class='footer'>A flag is a reason to check in with the borrower, not a verdict. "
+        "At the tuned threshold roughly two in three flagged borrowers will in fact pay.</div>",
+        unsafe_allow_html=True,
     )
 
 # ---------------------------------------------------------------- about tab
 with tab_about:
-    st.markdown("#### How EarlyFlag works")
-    st.markdown(
-        """
-EarlyFlag predicts whether a credit card client will **default on next month's repayment**. It was trained on the
-UCI *Default of Credit Card Clients* dataset (Yeh & Lien, 2009): 30,000 clients from Taiwan, with 22% defaulting.
+    c1, c2 = st.columns(2, gap="medium")
+    with c1:
+        with st.container(border=True):
+            section("How EarlyFlag works")
+            st.markdown(
+                """
+EarlyFlag predicts whether a credit card client will **default on next month's repayment**. It was trained on
+the UCI *Default of Credit Card Clients* dataset (Yeh & Lien, 2009): 30,000 clients from Taiwan, 22% of whom defaulted.
 
 **Pipeline:** undocumented category codes are cleaned, numeric fields are standardised, categorical fields are
 one-hot encoded, and the result goes into a tuned **XGBoost** model (600 trees of depth 3, learning rate 0.03).
-All of these steps were fitted on training data only.
-
-**Why the threshold is low:** missing a defaulter costs the lender the loan, while flagging a good borrower costs
-one phone call. The model was therefore tuned for the **F2-score**, which weights recall more than precision, and
-the threshold that maximised F2 on validation data was 0.12.
+Every step was fitted on training data only.
 """
-    )
-    st.markdown("#### Results on the held-out test set")
-    st.dataframe(
-        pd.DataFrame({
-            "Model": ["Logistic regression (baseline)", "XGBoost", "XGBoost (EarlyFlag)"],
-            "Threshold": [0.50, 0.50, 0.12],
-            "F2": [0.296, 0.394, 0.631],
-            "Recall": [0.258, 0.358, 0.842],
-            "Precision": [0.728, 0.664, 0.314],
-            "ROC-AUC": [0.718, 0.772, 0.772],
-        }),
-        hide_index=True, width="stretch",
-    )
-    st.markdown("#### Limitations")
-    st.markdown(
-        """
-- The data comes from Taiwan in 2005, not from the client's own borrowers. The model should be retrained on local data before real use.
-- At the tuned threshold about 59% of clients are flagged. If officers cannot reach that many, raise the threshold with the slider.
-- Error rates differ by sex: female defaulters were missed more often (17% vs 11% on validation). This should be monitored and mitigated before deployment.
+            )
+    with c2:
+        with st.container(border=True):
+            section("Why the threshold is low")
+            st.markdown(
+                """
+Missing a defaulter costs the lender the loan, while flagging a good borrower costs one phone call. The model
+was therefore tuned for the **F2-score**, which weights recall twice as much as precision. The threshold that
+maximised F2 on validation data was **0.12**. Use the slider in the sidebar to raise it if officers cannot
+reach every flagged borrower.
 """
-    )
+            )
+    with st.container(border=True):
+        section("Results on the held-out test set", "Used once, after every modelling decision was fixed.")
+        st.dataframe(
+            pd.DataFrame({
+                "Model": ["Logistic regression (baseline)", "XGBoost", "XGBoost (EarlyFlag)"],
+                "Threshold": [0.50, 0.50, 0.12],
+                "F2": [0.296, 0.394, 0.631],
+                "Recall": [0.258, 0.358, 0.842],
+                "Precision": [0.728, 0.664, 0.314],
+                "ROC-AUC": [0.718, 0.772, 0.772],
+            }),
+            hide_index=True, width="stretch",
+        )
+    with st.container(border=True):
+        section("Limitations")
+        st.markdown(
+            """
+- The data comes from Taiwan in 2005, not from the client's own borrowers. Retrain on local data before real use.
+- At the tuned threshold about 59% of clients are flagged. Raise the threshold if officers cannot reach that many.
+- Error rates differ by sex: female defaulters were missed more often (17% vs 11% on validation). This needs monitoring and mitigation before deployment.
+"""
+        )
